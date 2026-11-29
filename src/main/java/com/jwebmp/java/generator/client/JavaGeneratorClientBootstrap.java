@@ -4,7 +4,7 @@ import com.guicedee.client.IGuiceContext;
 import com.guicedee.client.utils.LogUtils;
 import org.apache.logging.log4j.Level;
 
-/** Optional GuicedEE host bootstrap; design records do not require bootstrap. */
+/** Optional Guiced host bootstrap; design records do not require bootstrap. */
 public final class JavaGeneratorClientBootstrap {
     private JavaGeneratorClientBootstrap() { }
     public static void main(String[] args) {
