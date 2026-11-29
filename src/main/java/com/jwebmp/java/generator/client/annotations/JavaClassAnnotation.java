@@ -8,7 +8,10 @@ import java.lang.annotation.*;
 @Repeatable(JavaClassAnnotation.List.class)
 public @interface JavaClassAnnotation {
     String value();
+
     @Retention(RetentionPolicy.RUNTIME)
     @Target(ElementType.TYPE)
-    @interface List { JavaClassAnnotation[] value(); }
+    @interface List {
+        JavaClassAnnotation[] value();
+    }
 }

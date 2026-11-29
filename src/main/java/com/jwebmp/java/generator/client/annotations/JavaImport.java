@@ -8,7 +8,10 @@ import java.lang.annotation.*;
 @Repeatable(JavaImport.List.class)
 public @interface JavaImport {
     String value();
+
     @Retention(RetentionPolicy.RUNTIME)
     @Target(ElementType.TYPE)
-    @interface List { JavaImport[] value(); }
+    @interface List {
+        JavaImport[] value();
+    }
 }

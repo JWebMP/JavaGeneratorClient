@@ -8,7 +8,10 @@ import java.lang.annotation.*;
 @Repeatable(JavaField.List.class)
 public @interface JavaField {
     String value();
+
     @Retention(RetentionPolicy.RUNTIME)
     @Target(ElementType.TYPE)
-    @interface List { JavaField[] value(); }
+    @interface List {
+        JavaField[] value();
+    }
 }

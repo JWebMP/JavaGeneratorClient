@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.Objects;
 
 /** An editable component definition with ordered children and explicit construction. */
-public record ComponentDesign(String id, JavaValue construction, List<JavaMutation> mutations,
-                              List<ComponentDesign> children) {
+public record ComponentDesign(
+        String id, JavaValue construction, List<JavaMutation> mutations, List<ComponentDesign> children) {
     public ComponentDesign {
         JavaNames.identifier(id);
         Objects.requireNonNull(construction, "construction");

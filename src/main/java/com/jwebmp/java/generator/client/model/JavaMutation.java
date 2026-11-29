@@ -14,6 +14,7 @@ public record JavaMutation(List<String> accessors, String method, List<JavaValue
     public static JavaMutation call(String method, JavaValue... arguments) {
         return new JavaMutation(List.of(), method, List.of(arguments));
     }
+
     public static JavaMutation on(String accessor, String method, JavaValue... arguments) {
         return new JavaMutation(List.of(accessor), method, List.of(arguments));
     }

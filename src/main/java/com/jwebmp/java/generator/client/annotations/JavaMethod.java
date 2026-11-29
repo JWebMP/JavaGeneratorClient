@@ -8,7 +8,10 @@ import java.lang.annotation.*;
 @Repeatable(JavaMethod.List.class)
 public @interface JavaMethod {
     String value();
+
     @Retention(RetentionPolicy.RUNTIME)
     @Target(ElementType.TYPE)
-    @interface List { JavaMethod[] value(); }
+    @interface List {
+        JavaMethod[] value();
+    }
 }

@@ -6,7 +6,8 @@ import org.apache.logging.log4j.Level;
 
 /** Optional Guiced host bootstrap; design records do not require bootstrap. */
 public final class JavaGeneratorClientBootstrap {
-    private JavaGeneratorClientBootstrap() { }
+    private JavaGeneratorClientBootstrap() {}
+
     public static void main(String[] args) {
         LogUtils.addHighlightedConsoleLogger(Level.DEBUG);
         IGuiceContext.registerModule("com.jwebmp.java.generator.client");

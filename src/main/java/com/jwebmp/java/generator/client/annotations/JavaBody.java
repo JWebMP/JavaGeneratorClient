@@ -8,7 +8,10 @@ import java.lang.annotation.*;
 @Repeatable(JavaBody.List.class)
 public @interface JavaBody {
     String value();
+
     @Retention(RetentionPolicy.RUNTIME)
     @Target(ElementType.TYPE)
-    @interface List { JavaBody[] value(); }
+    @interface List {
+        JavaBody[] value();
+    }
 }

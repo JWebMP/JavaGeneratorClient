@@ -4,12 +4,18 @@ import javax.lang.model.SourceVersion;
 
 /** Validation shared by design builders and output writers. */
 public final class JavaNames {
-    private JavaNames() { }
+    private JavaNames() {}
 
     public static String identifier(String value) {
-        if (value == null || !SourceVersion.isIdentifier(value) || SourceVersion.isKeyword(value)
-                || value.equals("_") || value.equals("var") || value.equals("yield") || value.equals("record")
-                || value.equals("sealed") || value.equals("permits")) {
+        if (value == null
+                || !SourceVersion.isIdentifier(value)
+                || SourceVersion.isKeyword(value)
+                || value.equals("_")
+                || value.equals("var")
+                || value.equals("yield")
+                || value.equals("record")
+                || value.equals("sealed")
+                || value.equals("permits")) {
             throw new IllegalArgumentException("Invalid Java identifier: " + value);
         }
         return value;
@@ -25,7 +31,8 @@ public final class JavaNames {
         if (value == null) throw new IllegalArgumentException("A Java type is required");
         String base = value;
         while (base.endsWith("[]")) base = base.substring(0, base.length() - 2);
-        if (!java.util.Set.of("boolean", "byte", "short", "int", "long", "float", "double", "char", "void").contains(base)) qualified(base);
+        if (!java.util.Set.of("boolean", "byte", "short", "int", "long", "float", "double", "char", "void")
+                .contains(base)) qualified(base);
         return value;
     }
 }

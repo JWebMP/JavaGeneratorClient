@@ -12,8 +12,12 @@ public record JavaExportResult(JavaDesign design, Map<String, String> files, Lis
         files = Collections.unmodifiableMap(new TreeMap<>(files));
         requiredModules = requiredModules.stream().distinct().sorted().toList();
     }
+
     public String javaSource() {
-        return files.entrySet().stream().filter(e -> e.getKey().endsWith(".java") && !e.getKey().equals("module-info.java"))
-                .findFirst().orElseThrow().getValue();
+        return files.entrySet().stream()
+                .filter(e -> e.getKey().endsWith(".java") && !e.getKey().equals("module-info.java"))
+                .findFirst()
+                .orElseThrow()
+                .getValue();
     }
 }

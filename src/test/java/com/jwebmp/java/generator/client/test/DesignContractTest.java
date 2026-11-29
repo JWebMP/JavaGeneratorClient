@@ -10,28 +10,46 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class DesignContractTest {
-    @Test void rejectsInvalidNamesAndUnknownVersions() {
+    @Test
+    void rejectsInvalidNamesAndUnknownVersions() {
         assertThrows(IllegalArgumentException.class, () -> JavaExportOptions.defaults("../escape", "Panel"));
-        assertThrows(IllegalArgumentException.class, () -> JavaMutation.call("setText(); malicious", JavaValue.string("x")));
-        assertThrows(IllegalArgumentException.class, () -> new JavaDesign(2,
-                new ComponentDesign("root", JavaValue.construct("com.example.Panel"), List.of(), List.of()), List.of()));
+        assertThrows(
+                IllegalArgumentException.class, () -> JavaMutation.call("setText(); malicious", JavaValue.string("x")));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new JavaDesign(
+                        2,
+                        new ComponentDesign("root", JavaValue.construct("com.example.Panel"), List.of(), List.of()),
+                        List.of()));
     }
-    @Test void freezesOrderedChildrenAndMutations() {
+
+    @Test
+    void freezesOrderedChildrenAndMutations() {
         var mutations = new ArrayList<>(List.of(JavaMutation.call("setText", JavaValue.string("hello"))));
         var root = new ComponentDesign("root", JavaValue.construct("com.example.Panel"), mutations, List.of());
         mutations.clear();
         assertEquals(1, root.mutations().size());
         assertThrows(UnsupportedOperationException.class, () -> root.mutations().clear());
     }
-    @Test void freezesConfigurationAndMergesAnnotationBodiesBaseFirst() {
+
+    @Test
+    void freezesConfigurationAndMergesAnnotationBodiesBaseFirst() {
         var bodies = new ArrayList<>(List.of("component.setText(\"caller\");"));
         var config = new JavaClassConfiguration(null, null, null, null, null, bodies, null);
         bodies.clear();
-        assertEquals(List.of("base();", "childOne();", "childTwo();", "component.setText(\"caller\");"),
+        assertEquals(
+                List.of("base();", "childOne();", "childTwo();", "component.setText(\"caller\");"),
                 JavaClassConfiguration.from(Child.class).merge(config).body());
         assertThrows(UnsupportedOperationException.class, () -> config.body().clear());
-        assertThrows(IllegalArgumentException.class, () -> new JavaClassConfiguration(List.of("java.util.*"), null, null, null, null, null, null));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new JavaClassConfiguration(List.of("java.util.*"), null, null, null, null, null, null));
     }
-    @JavaBody("base();") static class Base { }
-    @JavaBody("childOne();") @JavaBody("childTwo();") static class Child extends Base { }
+
+    @JavaBody("base();")
+    static class Base {}
+
+    @JavaBody("childOne();")
+    @JavaBody("childTwo();")
+    static class Child extends Base {}
 }
