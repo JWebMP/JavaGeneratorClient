@@ -13,6 +13,12 @@ public record JavaExportResult(JavaDesign design, Map<String, String> files, Lis
         requiredModules = requiredModules.stream().distinct().sorted().toList();
     }
 
+/**
+ * Returns the first generated Java source file, ignoring module-info.java.
+ *
+ * @return the source text
+ * @throws java.util.NoSuchElementException when no Java source was generated
+ */
     public String javaSource() {
         return files.entrySet().stream()
                 .filter(e -> e.getKey().endsWith(".java") && !e.getKey().equals("module-info.java"))

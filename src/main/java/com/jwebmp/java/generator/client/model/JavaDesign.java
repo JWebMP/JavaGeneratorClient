@@ -22,6 +22,14 @@ public record JavaDesign(
         configuration = configuration == null ? JavaClassConfiguration.empty() : configuration;
     }
 
+/**
+ * Creates a design with an empty class configuration.
+ *
+ * @param version the design version, which must be {@link #CURRENT_VERSION}
+ * @param root the root component
+ * @param annotations the class annotations
+ * @param referencedComponents components referenced from outside the child tree
+ */
     public JavaDesign(
             int version,
             ComponentDesign root,
@@ -30,14 +38,32 @@ public record JavaDesign(
         this(version, root, annotations, referencedComponents, JavaClassConfiguration.empty());
     }
 
+/**
+ * Creates a design without referenced components.
+ *
+ * @param version the design version, which must be {@link #CURRENT_VERSION}
+ * @param root the root component
+ * @param annotations the class annotations
+ */
     public JavaDesign(int version, ComponentDesign root, List<JavaAnnotation> annotations) {
         this(version, root, annotations, List.of());
     }
 
+/**
+ * Creates a current version design for a root component without annotations.
+ *
+ * @param root the root component
+ */
     public JavaDesign(ComponentDesign root) {
         this(CURRENT_VERSION, root, List.of());
     }
 
+/**
+ * Returns a copy of this design with another class configuration.
+ *
+ * @param configuration the explicit source contributions, or null for none
+ * @return the changed copy; this design is not modified
+ */
     public JavaDesign withConfiguration(JavaClassConfiguration configuration) {
         return new JavaDesign(version, root, annotations, referencedComponents, configuration);
     }

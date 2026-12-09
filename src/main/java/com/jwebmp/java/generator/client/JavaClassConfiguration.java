@@ -29,10 +29,21 @@ public record JavaClassConfiguration(
         requiredModules.forEach(JavaNames::qualified);
     }
 
+/**
+ * Returns a configuration with no contributions.
+ *
+ * @return the empty configuration
+ */
     public static JavaClassConfiguration empty() {
         return new JavaClassConfiguration(null, null, null, null, null, null, null);
     }
 
+/**
+ * Appends the contributions of another configuration after this one.
+ *
+ * @param other the configuration whose entries follow this one
+ * @return the merged configuration; neither input is modified
+ */
     public JavaClassConfiguration merge(JavaClassConfiguration other) {
         Objects.requireNonNull(other);
         return new JavaClassConfiguration(
